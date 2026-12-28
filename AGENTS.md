@@ -8,7 +8,6 @@ This repository is an installation guide. Install the skills from their original
 | --- | --- |
 | [zhsama/skills](https://github.com/zhsama/skills) (`skills/shared/`) | All shared cross-agent skills, or the subset requested by the user. |
 | [zhsama/skills](https://github.com/zhsama/skills) (`plugins/codex-tools/`) | Codex-only plugin `codex-tools@zhsama-skills` (`agent-conversation-coordination` and `codex-downgrade`), for Codex only. |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail` only. |
 
 Resolve skill names from the sources at installation time. Install only the skills and Codex plugin listed above; do not automatically add unlisted skills, plugins, hooks, or integrations shipped by an upstream repository. The pack follows upstream updates rather than preserving historical versions.
 
@@ -20,7 +19,6 @@ For a full global Codex installation:
 
 ```sh
 npx skills add zhsama/skills -g -a codex --skill '*' -y
-npx skills add DietrichGebert/ponytail -g -a codex --skill ponytail -y
 codex plugin marketplace add zhsama/skills
 codex plugin add codex-tools@zhsama-skills
 ```
@@ -33,7 +31,6 @@ For the cross-agent subset shown in README:
 
 ```sh
 npx skills add zhsama/skills -g -a codex --skill git-workflow simplified -y
-npx skills add DietrichGebert/ponytail -g -a codex --skill ponytail -y
 ```
 
 For another subset, group the requested names by source and install only those names (use the `codex plugin` commands above if `agent-conversation-coordination` or `codex-downgrade` is requested for Codex). Use `npx skills add <source> --list` when a shared skill name is uncertain. Report missing names or failed sources; do not silently substitute a different skill or claim a partial restore is complete.
@@ -75,4 +72,4 @@ Adjust scope and agent filters for project or non-Codex installs. Verify install
 
 ## Maintaining this repository
 
-Keep only the source selection and installation guidance here. Maintain personal skills and global rules in `zhsama/skills`, and get Ponytail directly from its upstream. Keep README short. Do not add copied skills, global-rule snapshots, an npm package, or an installer script.
+Keep only the source selection and installation guidance here. Maintain personal skills and global rules in `zhsama/skills`. Keep README short. Do not add copied skills, global-rule snapshots, an npm package, or an installer script.
