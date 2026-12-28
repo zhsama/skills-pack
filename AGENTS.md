@@ -7,7 +7,7 @@ This repository is an installation guide. Install the skills from their original
 | Source | Selection |
 | --- | --- |
 | [zhsama/skills](https://github.com/zhsama/skills) (`skills/shared/`) | All shared cross-agent skills, or the subset requested by the user. |
-| [zhsama/skills](https://github.com/zhsama/skills) (`plugins/codex-tools/`) | Codex-only plugin `codex-tools@zhsama-skills` (`agent-conversation-coordination` and `codex-downgrade`), for Codex only. |
+| [zhsama/skills](https://github.com/zhsama/skills) (`plugins/codex-tools/`) | Codex-only plugin `codex-tools@zhsama-skills` (`codex-downgrade`), for Codex only. |
 
 Resolve skill names from the sources at installation time. Install only the skills and Codex plugin listed above; do not automatically add unlisted skills, plugins, hooks, or integrations shipped by an upstream repository. The pack follows upstream updates rather than preserving historical versions.
 
@@ -24,8 +24,8 @@ codex plugin add codex-tools@zhsama-skills
 ```
 
 - `npx skills add zhsama/skills` discovers only the shared cross-agent skills under `skills/shared/` and skips `plugins/`.
-- `agent-conversation-coordination` and `codex-downgrade` are packaged as the Codex-only plugin `codex-tools@zhsama-skills` so they stay isolated under `${CODEX_HOME:-$HOME/.codex}/plugins/` instead of `~/.agents/skills/`. Do not install them via `npx skills`, and skip the `codex plugin` commands when targeting non-Codex agents or installing an unrelated skill subset.
-- Codex invokes plugin skills with the plugin namespace: `$codex-tools:agent-conversation-coordination` and `$codex-tools:codex-downgrade`.
+- `codex-downgrade` is packaged as the Codex-only plugin `codex-tools@zhsama-skills` so it stays isolated under `${CODEX_HOME:-$HOME/.codex}/plugins/` instead of `~/.agents/skills/`. Do not install it via `npx skills`, and skip the `codex plugin` commands when targeting non-Codex agents or installing an unrelated skill subset.
+- Codex invokes plugin skills with the plugin namespace: `$codex-tools:codex-downgrade`.
 
 For the cross-agent subset shown in README:
 
@@ -33,7 +33,7 @@ For the cross-agent subset shown in README:
 npx skills add zhsama/skills -g -a codex --skill git-workflow simplified -y
 ```
 
-For another subset, group the requested names by source and install only those names (use the `codex plugin` commands above if `agent-conversation-coordination` or `codex-downgrade` is requested for Codex). Use `npx skills add <source> --list` when a shared skill name is uncertain. Report missing names or failed sources; do not silently substitute a different skill or claim a partial restore is complete.
+For another subset, group the requested names by source and install only those names (use the `codex plugin` commands above if `codex-downgrade` is requested for Codex). Use `npx skills add <source> --list` when a shared skill name is uncertain. Report missing names or failed sources; do not silently substitute a different skill or claim a partial restore is complete.
 
 Replace `-a codex` with the requested agent names, for example `-a codex cursor`. Omit `-g` and run from the target project for a project installation. Do not use `--all`, which also selects every agent. `npx skills` installs Codex into the canonical `~/.agents/skills` directory, even with `--copy`; other agents can share its contents through their own discovery or links. Check actual destinations against the requested isolation requirements.
 
@@ -55,10 +55,10 @@ To update the Codex-only plugin from its Git marketplace:
 codex plugin marketplace upgrade zhsama-skills
 ```
 
-If `agent-conversation-coordination` or `codex-downgrade` was previously installed into `~/.agents/skills/` via `npx skills`, remove the legacy shared copies after installing `codex-tools@zhsama-skills`:
+If `codex-downgrade` (or the retired `agent-conversation-coordination`) was previously installed into `~/.agents/skills/` via `npx skills`, remove the legacy shared copies after installing `codex-tools@zhsama-skills`:
 
 ```sh
-npx skills remove -g agent-conversation-coordination codex-downgrade -y
+npx skills remove -g codex-downgrade agent-conversation-coordination -y
 ```
 
 Verify the global Codex installation:
@@ -68,7 +68,7 @@ npx skills list -g -a codex
 codex plugin list --marketplace zhsama-skills
 ```
 
-Adjust scope and agent filters for project or non-Codex installs. Verify installed files, referenced resources, source records, and the final global-rule content. For Codex, confirm `codex-tools@zhsama-skills` is installed and enabled and that no stale copies of `agent-conversation-coordination` or `codex-downgrade` remain under `~/.agents/skills/`. Check that selected-skills installs did not add other upstream skills. Report failures and any remaining tool or account setup.
+Adjust scope and agent filters for project or non-Codex installs. Verify installed files, referenced resources, source records, and the final global-rule content. For Codex, confirm `codex-tools@zhsama-skills` is installed and enabled and that no stale copy of `codex-downgrade` or `agent-conversation-coordination` remains under `~/.agents/skills/`. Check that selected-skills installs did not add other upstream skills. Report failures and any remaining tool or account setup.
 
 ## Maintaining this repository
 
