@@ -5,6 +5,7 @@ The agent skills and global instructions I use.
 | Source | Contents |
 | --- | --- |
 | [zhsama/skills](https://github.com/zhsama/skills) | My development workflows and coding preferences. |
+| [node-modules-inspector](https://github.com/made-in-common/node-modules-inspector) | Upstream `node_modules` duplicate, install size, and maintenance inspector. |
 
 ## Setup
 

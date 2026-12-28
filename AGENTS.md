@@ -8,6 +8,7 @@ This repository is an installation guide. Install the skills from their original
 | --- | --- |
 | [zhsama/skills](https://github.com/zhsama/skills) (`skills/shared/`) | All shared cross-agent skills, or the subset requested by the user. |
 | [zhsama/skills](https://github.com/zhsama/skills) (`plugins/codex-tools/`) | Codex-only plugin `codex-tools@zhsama-skills` (`codex-downgrade`), for Codex only. |
+| [made-in-common/node-modules-inspector](https://github.com/made-in-common/node-modules-inspector) | `node-modules-inspector` only. |
 
 Resolve skill names from the sources at installation time. Install only the skills and Codex plugin listed above; do not automatically add unlisted skills, plugins, hooks, or integrations shipped by an upstream repository. The pack follows upstream updates rather than preserving historical versions.
 
@@ -19,6 +20,7 @@ For a full global Codex installation:
 
 ```sh
 npx skills add zhsama/skills -g -a codex --skill '*' -y
+npx skills add made-in-common/node-modules-inspector -g -a codex --skill node-modules-inspector -y
 codex plugin marketplace add zhsama/skills
 codex plugin add codex-tools@zhsama-skills
 ```
@@ -72,4 +74,4 @@ Adjust scope and agent filters for project or non-Codex installs. Verify install
 
 ## Maintaining this repository
 
-Keep only the source selection and installation guidance here. Maintain personal skills and global rules in `zhsama/skills`. Keep README short. Do not add copied skills, global-rule snapshots, an npm package, or an installer script.
+Keep only the source selection and installation guidance here. Maintain personal skills and global rules in `zhsama/skills`, and get `node-modules-inspector` directly from its upstream (`made-in-common/node-modules-inspector`). Keep README short. Do not add copied skills, global-rule snapshots, an npm package, or an installer script.
